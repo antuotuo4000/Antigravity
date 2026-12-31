@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>苹果公司 (NASDAQ: AAPL) 深度投资分析报告 | 2026年末版</title>
+  <meta name="description" content="美股苹果公司 (NASDAQ: AAPL) 深度基本面与估值分析网页，涵盖 FY2026 财报数据、业务与区域拆解、交互式 DCF 估值模型、科技巨头横向对比与 2027 多空风险矩阵。" />
+  <style>
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    :root {
+      color-scheme: light dark;
+
+      /* Swiss Financial Editorial Palette using modern light-dark() */
+      --bg: light-dark(#f8f8f6, #111214);
+      --surface: light-dark(#ffffff, #191b1f);
+      --surface-subtle: light-dark(#f1f2ef, #21242a);
+      --border: light-dark(#e2e4df, #2c3038);
+      --fg: light-dark(#141517, #f1f2f4);
+      --fg-muted: light-dark(#5c626d, #9aa1ad);
+
+      --accent: light-dark(#0f52ba, #5894f5);
+      --success: light-dark(#157a49, #3cc984);
+      --warning: light-dark(#b45309, #f59e0b);
+      --error: light-dark(#c82829, #f16768);
+
+      --chart-1: light-dark(#1d4ed8, #5894f5);
+      --chart-2: light-dark(#0d9488, #2dd4bf);
+      --chart-3: light-dark(#3b82f6, #7cb3ff);
+      --chart-4: light-dark(#64748b, #94a3b8);
+      --chart-5: light-dark(#94a3b8, #64748b);
+
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      &:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      &:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 32px 28px 56px; }
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+    .muted { color: var(--fg-muted); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-error { color: var(--error); }
+
+    /* Header Masthead */
+    .masthead {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--fg-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 8px;
+    }
+    .ticker-badge {
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: 0.03em;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .subtitle {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--fg-muted);
+      font-size: 14px;
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    @media (min-width: 768px) {
+      .price-block { align-items: flex-end; }
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .price-main {
+      font-size: 2rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .chg-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--success);
+    }
+
+    /* Subtle Theme Toggle */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+    .theme-toggle:hover {
+      color: var(--fg);
+      border-color: var(--fg-muted);
+    }
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    @media (min-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .kpi-card {
+      padding: 15px 16px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 4px 0 3px;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--fg-muted);
+    }
+
+    /* Accessible Tablist with edge fade */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    .tablist-scroll {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+      --fade-size: 2.25rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      scroll-padding-inline: var(--fade-size);
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: reveal-fade-start linear both, hide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+    .tablist-scroll::-webkit-scrollbar { display: none; }
+    @keyframes reveal-fade-start { to { --fade-start: var(--fade-size); } }
+    @keyframes hide-fade-end { from { --fade-end: var(--fade-size); } }
+
+    .tab-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      padding: 12px 16px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--fg-muted);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+    .tab-btn:hover { color: var(--fg); }
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: 6px;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--fg);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 2.5px solid var(--accent);
+    }
+
+    /* Tab Panels: keep panel element unstyled for hidden=until-found */
+    .panels-stack { display: grid; }
+    .panels-stack > [role="tabpanel"] { grid-area: 1 / 1; }
+    .panel-inner {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Responsive Grids */
+    .grid-12 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 960px) {
+      .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .col-7 { grid-column: span 7; }
+      .col-6 { grid-column: span 6; }
+      .col-5 { grid-column: span 5; }
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 860px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--fg);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Progress & Gauge Bars */
+    .bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .gauge-track {
+      position: relative;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .gauge-dot {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+      background: var(--fg);
+    }
+    .gauge-tick {
+      position: absolute;
+      top: -5px;
+      width: 2px;
+      height: 20px;
+      background: var(--accent);
+    }
+
+    /* Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 20px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .timeline li {
+      position: relative;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -26px;
+      top: 4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+    }
+
+    /* Segmented Controls */
+    .seg-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      gap: 2px;
+    }
+    .seg-btn {
+      padding: 5px 12px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--fg-muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--fg);
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+    }
+
+    /* Chart Readout */
+    .readout-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .svg-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-bar { cursor: pointer; transition: opacity 150ms ease; }
+    .chart-bar:hover { opacity: 0.85; }
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    @media (min-width: 560px) {
+      .donut-wrap { flex-direction: row; }
+    }
+    .donut-box {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      flex-shrink: 0;
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding: 12px;
+    }
+    .seg-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .seg-row:hover { background: var(--surface-subtle); }
+
+    /* Responsive Data Tables with @container */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(520px, 75vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      text-align: right;
+    }
+    .data-table caption {
+      text-align: left;
+      padding: 14px 16px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      border-bottom: 1px solid var(--border);
+      caption-side: top;
+    }
+    .data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-subtle);
+    }
+    .data-table thead th {
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--fg-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table thead th:first-child,
+    .data-table tbody th { text-align: left; }
+    .data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      padding: 10px 14px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table tbody tr:last-child th,
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr:hover th,
+    .data-table tbody tr:hover td { background: var(--surface-subtle); }
+
+    .sort-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    .sort-btn:hover { color: var(--fg); }
+
+    @container (width < 560px) {
+      .responsive-stack table,
+      .responsive-stack thead,
+      .responsive-stack tbody,
+      .responsive-stack tr,
+      .responsive-stack th,
+      .responsive-stack td { display: block; }
+      .responsive-stack thead { display: none; }
+      .responsive-stack tbody { padding: 8px; }
+      .responsive-stack tbody tr {
+        margin-block-end: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .responsive-stack tbody tr:last-child { margin-block-end: 0; }
+      .responsive-stack tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-subtle);
+      }
+      .responsive-stack tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        text-align: right;
+      }
+      .responsive-stack tbody td::before {
+        content: attr(data-label);
+        color: var(--fg-muted);
+        font-weight: 500;
+        text-align: left;
+      }
+    }
+
+    /* DCF Controls */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .preset-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--fg);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .preset-btn.active { border-color: var(--accent); color: var(--accent); }
+    .slider-group { display: flex; flex-direction: column; gap: 16px; }
+    .slider-row label { font-size: 12px; color: var(--fg-muted); }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .dcf-kpis {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 600px) {
+      .dcf-kpis { grid-template-columns: repeat(3, 1fr); }
+    }
+    .sub-box {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .dcf-bars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 112px;
+      margin-top: 10px;
+    }
+
+    /* Bullet Lists */
+    .thesis-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .thesis-list p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--fg-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <div class="meta-strip">
+            <span class="ticker-badge">NASDAQ: AAPL</span>
+            <span>·</span>
+            <span>信息技术 / 消费电子与生态服务</span>
+            <span>·</span>
+            <span>数据基准：2026年12月30日 (FY2026 10-K)</span>
+          </div>
+          <h1>苹果公司 (Apple Inc.) 深度投资分析</h1>
+          <p class="subtitle">
+            站在成立 50 周年与 John Ternus 接任 CEO 的历史拐点：FY2026 营收与自由现金流双双创下历史新高，但 38.5 倍市盈率已将乐观预期充分定价。
+          </p>
+        </div>
+
+        <div class="price-block">
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换明暗主题">
+            <span id="theme-label">切换深色/浅色</span>
+          </button>
+          <div class="kpi-label" style="margin-top: 6px;">参考收盘价 (USD)</div>
+          <div class="price-row">
+            <span class="price-main tabular">$343.40</span>
+            <span class="chg-pill tabular">近1年 +26.5%</span>
+          </div>
+          <div class="kpi-sub tabular">52周区间：$243.42 – $360.83</div>
+        </div>
+      </div>
+
+      <section aria-label="核心市场指标" class="kpi-grid">
+        <div class="card kpi-card">
+          <div class="kpi-label">总市值 (Market Cap)</div>
+          <div class="kpi-value tabular">$4.94T</div>
+          <div class="kpi-sub">全球市值第一，逼近 5 万亿美元</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">市盈率 P/E (TTM)</div>
+          <div class="kpi-value tabular">38.5x</div>
+          <div class="kpi-sub text-warning">较 10 年均值 23.5x 溢价 +64%</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">FY26 总营收 / 净利润</div>
+          <div class="kpi-value tabular">$478.8B</div>
+          <div class="kpi-sub text-success">同比 +15.1% · 净利 $132.2B (+18%)</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">FY26 自由现金流 (FCF)</div>
+          <div class="kpi-value tabular">$136.1B</div>
+          <div class="kpi-sub text-success">同比 +37.8% · CapEx 仅约 $9B</div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <div class="tabs-bar">
+        <div id="analysis-tablist" class="tablist-scroll" role="tablist" focusgroup="tablist nomemory" aria-label="苹果公司分析板块">
+          <button type="button" role="tab" id="tab-overview" class="tab-btn" aria-selected="true" focusgroupstart data-panel="panel-overview">核心概览与评级</button>
+          <button type="button" role="tab" id="tab-financials" class="tab-btn" aria-selected="false" data-panel="panel-financials">财报与业务拆解</button>
+          <button type="button" role="tab" id="tab-dcf" class="tab-btn" aria-selected="false" data-panel="panel-dcf">DCF 估值模拟器</button>
+          <button type="button" role="tab" id="tab-peers" class="tab-btn" aria-selected="false" data-panel="panel-peers">科技巨头横向对比</button>
+          <button type="button" role="tab" id="tab-risks" class="tab-btn" aria-selected="false" data-panel="panel-risks">多空逻辑与风险矩阵</button>
+        </div>
+      </div>
+
+      <div class="panels-stack">
+        <!-- PANEL 1: OVERVIEW -->
+        <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+          <div class="panel-inner">
+            <div class="grid-12">
+              <article class="card col-7">
+                <div class="section-head">
+                  <h2>核心投资结论 (Executive Thesis)</h2>
+                  <span class="chip">综合倾向：优质资产 · 逢回调配置</span>
+                </div>
+                <p style="margin: 0 0 12px;">
+                  FY2026 是苹果近五年来基本面最强劲的财年：在 Pro 机型结构升级、大中华区营收强势反弹 (+28%) 及服务业务突破 1,233 亿美元的推动下，公司全年营收同比增长 <strong>15.1%</strong> 至 <strong>4,788.3 亿美元</strong>，综合毛利率创下 <strong>48.8%</strong> 的历史新高，自由现金流激增 <strong>37.8%</strong> 至 <strong>1,360.6 亿美元</strong>。
+                </p>
+                <p class="muted" style="margin: 0 0 16px;">
+                  在微软、谷歌、亚马逊和 Meta 单季资本开支合计突破 2,000 亿美元、自由现金流承压的 AI 重资产周期中，苹果凭借仅约 90 亿美元的年资本开支与 1,021 亿美元的年度股东回报，成为美股科技板块稀缺的“轻资产现金流避风港”。然而，市场已为此支付了接近 <strong>38.5 倍</strong> 的历史高位市盈率——远高于自身 10 年均值（23.5x）及同行均值，短期赔率受限，2027 年需重点检验存储芯片涨价对毛利率的冲击及新任 CEO 治下的产品创新周期。
+                </p>
+                <div class="mini-stats">
+                  <div>
+                    <div class="kpi-label">净资产收益率 (ROE)</div>
+                    <div class="tabular" style="font-size: 16px; font-weight: 600; margin-top: 2px;">117.9%</div>
+                  </div>
+                  <div>
+                    <div class="kpi-label">FY26 股东回报</div>
+                    <div class="tabular" style="font-size: 16px; font-weight: 600; margin-top: 2px;">$102.1B</div>
+                  </div>
+                  <div>
+                    <div class="kpi-label">季度股息 / 股息率</div>
+                    <div class="tabular" style="font-size: 16px; font-weight: 600; margin-top: 2px;">$0.27 / 0.32%</div>
+                  </div>
+                </div>
+              </article>
+
+              <aside class="card col-5" style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px;">
+                <div>
+                  <div class="section-head" style="margin-bottom: 8px;">
+                    <h2>华尔街一致预期 (12个月)</h2>
+                    <span class="kpi-sub">44 位分析师覆盖</span>
+                  </div>
+                  <div style="display: flex; align-items: baseline; gap: 10px;">
+                    <span class="tabular" style="font-size: 1.85rem; font-weight: 650;">$350.33</span>
+                    <span class="text-success tabular" style="font-size: 12px; font-weight: 600;">较现价 +2.0%</span>
+                    <span class="kpi-sub" style="margin-left: auto;">一致评级：买入</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;" class="muted tabular">
+                    <span>最低 $250</span>
+                    <span>均价 $350.33</span>
+                    <span>最高 $425</span>
+                  </div>
+                  <div class="gauge-track">
+                    <div style="position: absolute; inset: 0 auto 0 0; width: 57.3%; border-radius: 999px 0 0 999px; background: var(--chart-1); opacity: 0.28;"></div>
+                    <div class="gauge-dot" style="left: calc(53.4% - 7px);" title="当前股价 $343.40"></div>
+                    <div class="gauge-tick" style="left: 57.3%;" title="一致目标价 $350.33"></div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px;" class="muted">
+                    <span>圆点：现价 $343.40</span>
+                    <span>竖线：目标均值 $350.33</span>
+                  </div>
+                </div>
+
+                <div style="padding-top: 14px; border-top: 1px solid var(--border);">
+                  <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;">
+                    <span class="muted">52 周股价分位</span>
+                    <span class="tabular" style="font-weight: 600;">85.2%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width: 85.2%; background: var(--chart-2);"></div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px;" class="muted tabular">
+                    <span>52周低点 $243.42</span>
+                    <span>52周高点 $360.83</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <div class="grid-12">
+              <section class="card col-6">
+                <div class="section-head">
+                  <h2>最新季报：FY2026 Q4 实际 vs 预期</h2>
+                  <span class="kpi-sub">截至 2026/09/26</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 14px; font-size: 12.5px;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                      <strong>总营收</strong>
+                      <span class="tabular"><strong>$114.48B</strong> <span class="muted">/ 预期 $113.46B</span> <span class="text-success">+11.7%</span></span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--chart-1);"></div></div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                      <strong>iPhone 营收（9月季新高）</strong>
+                      <span class="tabular"><strong>$57.58B</strong> <span class="muted">/ 预期 $56.48B</span> <span class="text-success">+17.5%</span></span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 50.3%; background: var(--chart-1);"></div></div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                      <strong>Services 服务（历史新高）</strong>
+                      <span class="tabular"><strong>$31.57B</strong> <span class="muted">/ 预期 $31.58B</span> <span class="text-success">+9.8%</span></span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 27.6%; background: var(--chart-2);"></div></div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                      <strong>Mac（MacBook Neo 拉动）</strong>
+                      <span class="tabular"><strong>$10.79B</strong> <span class="muted">/ 预期 $9.66B</span> <span class="text-success">+23.7%</span></span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 9.4%; background: var(--chart-3);"></div></div>
+                  </div>
+                  <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                      <strong>可穿戴与配件 / iPad</strong>
+                      <span class="tabular"><strong>$8.30B / $6.23B</strong> <span class="text-error">-7.9% / -10.4%</span></span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 12.7%; background: var(--chart-4);"></div></div>
+                  </div>
+                </div>
+                <p class="kpi-sub" style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border);">
+                  注：Q4 摊薄 EPS 达 $2.10 (+13.5% YoY，超预期 $2.00)；当季 47.9% 毛利率含约 1 个百分点一次性关税退税（增厚 EPS 约 $0.05）。
+                </p>
+              </section>
+
+              <section class="card col-6">
+                <div class="section-head">
+                  <h2>2026 年度关键战略里程碑</h2>
+                </div>
+                <ol class="timeline">
+                  <li>
+                    <span class="timeline-dot" style="background: var(--chart-1);"></span>
+                    <div class="kpi-sub mono">2026 年 4 月</div>
+                    <div style="font-weight: 600;">苹果成立 50 周年 & 正式宣布接班人计划</div>
+                    <p class="kpi-sub" style="margin: 3px 0 0;">董事会一致批准由 25 年硬件工程老将 John Ternus 接棒，Tim Cook 转任执行董事长。</p>
+                  </li>
+                  <li>
+                    <span class="timeline-dot" style="background: var(--chart-2);"></span>
+                    <div class="kpi-sub mono">2026 年 9 月 1 日</div>
+                    <div style="font-weight: 600;">John Ternus 正式履新 CEO</div>
+                    <p class="kpi-sub" style="margin: 3px 0 0;">标志后库克时代开启，管理层推动加快硬件迭代与新品发布频率，打破传统年度单一节奏。</p>
+                  </li>
+                  <li>
+                    <span class="timeline-dot" style="background: var(--chart-3);"></span>
+                    <div class="kpi-sub mono">2026 年秋季</div>
+                    <div style="font-weight: 600;">iPhone Duo 与 MacBook Neo 带动高端换机潮</div>
+                    <p class="kpi-sub" style="margin: 3px 0 0;">iPhone Duo 产能持续爬坡供不应求，MacBook Neo 助推 Q4 Mac 营收同比大增 23.7%。</p>
+                  </li>
+                  <li>
+                    <span class="timeline-dot" style="background: var(--chart-4);"></span>
+                    <div class="kpi-sub mono">2026 年 11 月</div>
+                    <div style="font-weight: 600;">FY2026 年报落地：营收 $478.8B，FCF 暴涨 38%</div>
+                    <p class="kpi-sub" style="margin: 3px 0 0;">大中华区全年反弹 28%，但 10-K 同步提示存储元器件成本通胀及年末库存升至 $14.5B。</p>
+                  </li>
+                </ol>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: FINANCIALS & SEGMENTS -->
+        <section id="panel-financials" role="tabpanel" aria-labelledby="tab-financials" hidden="until-found">
+          <div class="panel-inner">
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h2>近五年核心财务走势 (FY2022–FY2026)</h2>
+                  <div class="kpi-sub">悬停或点击图表节点查看对应财年详情（单位：十亿美元 / %）</div>
+                </div>
+                <div class="seg-group" role="group" aria-label="图表视图切换">
+                  <button type="button" class="seg-btn fin-mode-btn" data-mode="rev-ni" aria-pressed="true">营收与净利</button>
+                  <button type="button" class="seg-btn fin-mode-btn" data-mode="margins" aria-pressed="false">利润率趋势</button>
+                  <button type="button" class="seg-btn fin-mode-btn" data-mode="fcf" aria-pressed="false">自由现金流</button>
+                </div>
+              </div>
+              <div id="fin-chart-readout" class="readout-bar tabular">
+                <strong>FY2026 摘要：</strong>
+                <span>总营收 <strong>$478.83B</strong> (+15.1%)</span>
+                <span>净利润 <strong>$132.18B</strong> (+18.0%)</span>
+                <span>毛利率 <strong>48.8%</strong></span>
+                <span>自由现金流 <strong>$136.06B</strong></span>
+              </div>
+              <div class="svg-scroll">
+                <svg id="fin-svg" viewBox="0 0 720 290" style="width: 100%; min-width: 460px; height: auto;" role="img" aria-label="苹果公司近五年财务柱状与折线图"></svg>
+              </div>
+            </section>
+
+            <div class="grid-12">
+              <section class="card col-6">
+                <div class="section-head">
+                  <h2>FY2026 业务线营收结构</h2>
+                  <span class="kpi-sub tabular">合计 $478.83B</span>
+                </div>
+                <div class="donut-wrap">
+                  <div class="donut-box">
+                    <svg id="segment-donut" viewBox="0 0 200 200" style="width: 100%; height: 100%;" role="img" aria-label="业务线营收占比环形图"></svg>
+                    <div id="donut-center" class="donut-center">
+                      <span class="kpi-sub">FY26 总营收</span>
+                      <strong class="tabular" style="font-size: 18px;">$478.8B</strong>
+                      <span class="text-success tabular" style="font-size: 12px;">+15.1% YoY</span>
+                    </div>
+                  </div>
+                  <div id="segment-legend" style="flex: 1; width: 100%; display: flex; flex-direction: column; gap: 4px;"></div>
+                </div>
+                <p class="kpi-sub" style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border);">
+                  利润结构洞察：硬件产品毛利率约 <strong>37%</strong>，而 Services 服务毛利率高达 <strong>75%+</strong>。尽管服务仅占营收 25.8%，却贡献了近 40% 的毛利额。
+                </p>
+              </section>
+
+              <section class="card col-6">
+                <div class="section-head">
+                  <h2>FY2026 全球区域分布</h2>
+                  <span class="text-success" style="font-size: 12px; font-weight: 500;">全区域正增长</span>
+                </div>
+                <div id="geo-bars" style="display: flex; flex-direction: column; gap: 14px; font-size: 12.5px;"></div>
+                <p class="kpi-sub" style="margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border);">
+                  区域亮点：大中华区在 FY2026 实现 <strong>+28%</strong> 强劲反弹至 $82.38B，重回增长引擎；欧洲区（含印度、中东及非洲）增长 14.9% 至 $127.60B。
+                </p>
+              </section>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="fin-table-caption" class="table-wrapper responsive-stack">
+              <table class="data-table">
+                <caption id="fin-table-caption">苹果公司 FY2022–FY2026 合并利润表与现金流核心指标（单位：十亿美元）</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">财务指标</th>
+                    <th scope="col">FY2022</th>
+                    <th scope="col">FY2023</th>
+                    <th scope="col">FY2024</th>
+                    <th scope="col">FY2025</th>
+                    <th scope="col">FY2026</th>
+                    <th scope="col">FY26 同比</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">总营收 (Revenue)</th>
+                    <td data-label="FY2022">$394.33</td>
+                    <td data-label="FY2023">$383.29</td>
+                    <td data-label="FY2024">$391.04</td>
+                    <td data-label="FY2025">$416.16</td>
+                    <td data-label="FY2026"><strong>$478.83</strong></td>
+                    <td data-label="FY26 同比" class="text-success">+15.1%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">毛利润 (Gross Profit)</th>
+                    <td data-label="FY2022">$170.78</td>
+                    <td data-label="FY2023">$169.15</td>
+                    <td data-label="FY2024">$180.68</td>
+                    <td data-label="FY2025">$195.20</td>
+                    <td data-label="FY2026"><strong>$233.60</strong></td>
+                    <td data-label="FY26 同比" class="text-success">+19.7%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">综合毛利率 (Gross Margin)</th>
+                    <td data-label="FY2022">43.3%</td>
+                    <td data-label="FY2023">44.1%</td>
+                    <td data-label="FY2024">46.2%</td>
+                    <td data-label="FY2025">46.9%</td>
+                    <td data-label="FY2026"><strong>48.8%</strong></td>
+                    <td data-label="FY26 同比" class="text-success">+1.9 pct</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">营业利润 (Operating Income)</th>
+                    <td data-label="FY2022">$119.44</td>
+                    <td data-label="FY2023">$114.30</td>
+                    <td data-label="FY2024">$123.22</td>
+                    <td data-label="FY2025">$133.05</td>
+                    <td data-label="FY2026"><strong>$158.06</strong></td>
+                    <td data-label="FY26 同比" class="text-success">+18.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">净利润 (Net Income)</th>
+                    <td data-label="FY2022">$99.80</td>
+                    <td data-label="FY2023">$97.00</td>
+                    <td data-label="FY2024">$93.74</td>
+                    <td data-label="FY2025">$112.01</td>
+                    <td data-label="FY2026"><strong>$132.18</strong></td>
+                    <td data-label="FY26 同比" class="text-success">+18.0%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">净利率 (Net Margin)</th>
+                    <td data-label="FY2022">25.3%</td>
+                    <td data-label="FY2023">25.3%</td>
+                    <td data-label="FY2024">24.0%</td>
+                    <td data-label="FY2025">26.9%</td>
+                    <td data-label="FY2026"><strong>27.6%</strong></td>
+                    <td data-label="FY26 同比" class="text-success">+0.7 pct</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">自由现金流 (Free Cash Flow)</th>
+                    <td data-label="FY2022">$111.44</td>
+                    <td data-label="FY2023">$99.58</td>
+                    <td data-label="FY2024">$108.81</td>
+                    <td data-label="FY2025">$98.77</td>
+                    <td data-label="FY2026"><strong>$136.06</strong></td>
+                    <td data-label="FY26 同比" class="text-success">+37.8%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: DCF VALUATION -->
+        <section id="panel-dcf" role="tabpanel" aria-labelledby="tab-dcf" hidden="until-found">
+          <div class="panel-inner">
+            <div class="grid-12">
+              <section class="card col-5">
+                <h2>5 年期 DCF 估值参数设定</h2>
+                <p class="kpi-sub" style="margin: 4px 0 0;">基于 FY2026 自由现金流 $136.06B 与约 14.39B 流通股本（含净债务 -$23.4B 调整）</p>
+
+                <div class="preset-grid">
+                  <button type="button" class="preset-btn dcf-preset" data-preset="bear">保守情景</button>
+                  <button type="button" class="preset-btn dcf-preset active" data-preset="base">基准情景</button>
+                  <button type="button" class="preset-btn dcf-preset" data-preset="bull">乐观情景</button>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <label for="sl-growth">未来 5 年 FCF 年均增速</label>
+                      <strong id="val-growth" class="mono tabular">9.0%</strong>
+                    </div>
+                    <input id="sl-growth" type="range" min="3" max="16" step="0.5" value="9.0" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <label for="sl-wacc">加权平均资本成本 (WACC)</label>
+                      <strong id="val-wacc" class="mono tabular">8.50%</strong>
+                    </div>
+                    <input id="sl-wacc" type="range" min="7.0" max="11.5" step="0.25" value="8.5" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <label for="sl-term">永续增长率 (Terminal g)</label>
+                      <strong id="val-term" class="mono tabular">3.50%</strong>
+                    </div>
+                    <input id="sl-term" type="range" min="2.0" max="4.5" step="0.25" value="3.5" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-head">
+                      <label for="sl-buyback">年均净股本回购缩减率</label>
+                      <strong id="val-buyback" class="mono tabular">2.2%</strong>
+                    </div>
+                    <input id="sl-buyback" type="range" min="0.5" max="4.0" step="0.1" value="2.2" />
+                  </div>
+                </div>
+              </section>
+
+              <section class="card col-7" style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+                <div>
+                  <h2>估值测算结果</h2>
+                  <div class="dcf-kpis">
+                    <div class="sub-box">
+                      <div class="kpi-label">隐含每股内在价值</div>
+                      <div id="dcf-fair-price" class="kpi-value tabular">$260.60</div>
+                      <div class="kpi-sub">现价基准：$343.40</div>
+                    </div>
+                    <div class="sub-box">
+                      <div class="kpi-label">相对现价空间</div>
+                      <div id="dcf-upside" class="kpi-value tabular">-24.1%</div>
+                      <div id="dcf-verdict" class="kpi-sub" style="font-weight: 500;">当前股价存在估值溢价</div>
+                    </div>
+                    <div class="sub-box">
+                      <div class="kpi-label">隐含股权总价值</div>
+                      <div id="dcf-eq-val" class="kpi-value tabular">$3.55T</div>
+                      <div id="dcf-implied-pfcf" class="kpi-sub">隐含 P/FCF：26.1x</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="display: flex; justify-content: space-between; font-size: 12px;" class="muted">
+                    <span>未来 5 年预测自由现金流 (USD B)</span>
+                    <span id="dcf-pv-split" class="tabular">预测期现值占比：19% · 终值占比：81%</span>
+                  </div>
+                  <div id="dcf-bars" class="dcf-bars"></div>
+                </div>
+
+                <p class="kpi-sub" style="margin: 0; padding-top: 12px; border-top: 1px solid var(--border);">
+                  模型提示：按基准折现率（WACC 8.5%、永续增速 3.5%）反推，当前 $343.40 股价隐含未来 5 年约 <strong>15.6%</strong> 的 FCF 复利增速（或在 WACC 8.0%、永续 4.0% 下隐含约 10% 增速），说明市场已提前定价较强的换机与服务增长预期。
+                </p>
+              </section>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="sens-table-caption" class="table-wrapper">
+              <table class="data-table">
+                <caption id="sens-table-caption">估值敏感性矩阵：每股内在价值 (USD) —— WACC（行）× 永续增长率（列），绿色表示高于现价 $343.40</caption>
+                <thead><tr id="sens-head"></tr></thead>
+                <tbody id="sens-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 4: PEERS -->
+        <section id="panel-peers" role="tabpanel" aria-labelledby="tab-peers" hidden="until-found">
+          <div class="panel-inner">
+            <div class="grid-12">
+              <section class="card col-7">
+                <div class="section-head">
+                  <div>
+                    <h2>美股科技巨头 TTM 市盈率横向对比</h2>
+                    <div class="kpi-sub">截至 2026 年 12 月下旬公开行情数据</div>
+                  </div>
+                  <span class="text-warning" style="font-size: 12px; font-weight: 600;">AAPL 估值居六巨头之首</span>
+                </div>
+                <div id="peer-pe-bars" style="display: flex; flex-direction: column; gap: 12px; font-size: 12.5px;"></div>
+              </section>
+
+              <aside class="card col-5" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+                <div>
+                  <h2 style="margin-bottom: 10px;">为何苹果享有显著估值溢价？</h2>
+                  <p class="kpi-sub" style="margin: 0 0 10px; line-height: 1.65;">
+                    2026 年美股科技股出现历史性分化：<strong>微软、谷歌、亚马逊与 Meta</strong> 为争夺 AI 算力底座展开军备竞赛，2026 年 Q3 四家合计资本支出飙升至 <strong>$201.9B</strong>，合计自由现金流一度转为 <strong>-$26.4B</strong>，引发市场对其资本回报率（ROIC）的担忧与估值压缩。
+                  </p>
+                  <p class="kpi-sub" style="margin: 0; line-height: 1.65;">
+                    反观苹果，全年资本支出仅约 <strong>$9B</strong>，通过端侧芯片（Apple Silicon）+ 合作云模型路径，规避了重资产数据中心折旧压力，全年创造 <strong>$136.1B</strong> 自由现金流。资金将其视为兼具 AI 终端入口与确定性回购的“避险资产”。
+                  </p>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border);">
+                  <div class="sub-box" style="padding: 10px 12px;">
+                    <div class="kpi-label">AAPL 年资本开支</div>
+                    <div class="tabular text-success" style="font-size: 16px; font-weight: 650; margin-top: 2px;">~$9B</div>
+                  </div>
+                  <div class="sub-box" style="padding: 10px 12px;">
+                    <div class="kpi-label">云巨头 2027 预期 CapEx</div>
+                    <div class="tabular text-warning" style="font-size: 16px; font-weight: 650; margin-top: 2px;">~$1.2T</div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="peer-table-caption" class="table-wrapper responsive-stack">
+              <table class="data-table" id="peer-table">
+                <caption id="peer-table-caption">美股六大科技龙头核心行情与估值对比（点击列标题可排序，截至 2026 年 12 月下旬）</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">公司 / 代码</th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="price">股价 (USD) <span class="sort-ind"></span></button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="mcap">总市值 (T) <span class="sort-ind">▼</span></button></th>
+                    <th scope="col"><button type="button" class="sort-btn" data-sort="pe">P/E (TTM) <span class="sort-ind"></span></button></th>
+                    <th scope="col">资本开支强度</th>
+                    <th scope="col">核心定位与当前特征</th>
+                  </tr>
+                </thead>
+                <tbody id="peer-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 5: BULL / BEAR & RISKS -->
+        <section id="panel-risks" role="tabpanel" aria-labelledby="tab-risks" hidden="until-found">
+          <div class="panel-inner">
+            <div class="grid-2">
+              <article class="card">
+                <div class="section-head" style="padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                  <h2 class="text-success">看多逻辑 (Bull Case)</h2>
+                  <span class="kpi-sub">4 大核心支撑</span>
+                </div>
+                <ul class="thesis-list">
+                  <li>
+                    <strong>1. 稀缺的轻资产现金流与持续回购复利</strong>
+                    <p>FY26 自由现金流达 $136.1B（+37.8%），仅用 $9B 资本支出便支撑近 $4,800 亿营收盘子；过去 5 年累计向股东回馈 $515.2B，持续注销股本推升 EPS。</p>
+                  </li>
+                  <li>
+                    <strong>2. 服务生态高毛利护城河持续扩容</strong>
+                    <p>Services 年营收突破 $123.3B（+13%），毛利率稳定在 75% 以上，广告、云存储、支付与订阅的高粘性使盈利抗周期能力远胜纯硬件厂商。</p>
+                  </li>
+                  <li>
+                    <strong>3. 高端换机周期与大中华区强力修复</strong>
+                    <p>Pro 机型占比提升、iPhone Duo 与 MacBook Neo 创新形态引爆需求，推动 FY26 iPhone 营收大增 21%、大中华区全年强劲反弹 28%。</p>
+                  </li>
+                  <li>
+                    <strong>4. John Ternus 硬件基因有望重塑创新节奏</strong>
+                    <p>作为主导 Apple Silicon 与多代旗舰硬件的工程派 CEO，Ternus 推动更灵活的高频新品发布周期，有望在折叠形态、端侧 AI 设备上打开新增量。</p>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="card">
+                <div class="section-head" style="padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+                  <h2 class="text-error">看空与风险视角 (Bear Case)</h2>
+                  <span class="kpi-sub">4 大关键隐患</span>
+                </div>
+                <ul class="thesis-list">
+                  <li>
+                    <strong>1. 估值安全边际单薄，容错率极低</strong>
+                    <p>当前 38.5x 市盈率较自身 10 年均值（23.5x）溢价超 60%，且大幅高于 MSFT、GOOGL、NVDA，一旦业绩增速放缓易触发戴维斯双杀。</p>
+                  </li>
+                  <li>
+                    <strong>2. 内存与存储成本通胀直击硬件毛利率</strong>
+                    <p>苹果在 FY26 10-K 中罕见预警：受 AI 服务器抢占产能影响，内存与闪存供应紧张及涨价将在 2027 年加剧，终端提价未必能完全转嫁成本。</p>
+                  </li>
+                  <li>
+                    <strong>3. 库存高企与一次性毛利因素消退</strong>
+                    <p>Q4 末存货同比大增至 $14.5B（去年同期 $5.7B），若假日季需求不及预期将带来去库压力；且 Q4 47.9% 毛利率含约 1% 一次性关税退税。</p>
+                  </li>
+                  <li>
+                    <strong>4. 反垄断监管与 AI 商业化变现节奏</strong>
+                    <p>欧美日对 App Store 抽成与默认搜索协议的监管审查持续存在；同时，端侧 AI 功能何时能转化为独立高 ARPU 订阅收入仍待 2027 年验证。</p>
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h2>2027 年核心跟踪清单 (Watchlist)</h2>
+                  <div class="kpi-sub">决定苹果能否站稳 5 万亿美元市值与消化高估值的关键验证节点</div>
+                </div>
+                <div class="seg-group" role="group" aria-label="跟踪项筛选">
+                  <button type="button" class="seg-btn watch-filter" data-filter="all" aria-pressed="true">全部 (6)</button>
+                  <button type="button" class="seg-btn watch-filter" data-filter="catalyst" aria-pressed="false">催化因素</button>
+                  <button type="button" class="seg-btn watch-filter" data-filter="risk" aria-pressed="false">风险预警</button>
+                </div>
+              </div>
+              <div id="watchlist-grid" class="grid-3"></div>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div>数据来源：Apple FY2026 Form 10-K、Q4 FY2026 业绩公告、SEC 公开文件及 2026 年 12 月下旬美股公开行情。</div>
+      <div>免责声明：本页面仅供投研分析与信息展示参考，不构成任何证券买卖建议。</div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      // 1. Two-state Dark Mode Toggle (reverts to system preference cleanly per Modern Web Guidance)
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+
+      function getSystemScheme() {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      function getEffectiveScheme() {
+        const stored = metaScheme.content;
+        return (stored === 'light' || stored === 'dark') ? stored : getSystemScheme();
+      }
+      function syncThemeLabel() {
+        const effective = getEffectiveScheme();
+        themeLabel.textContent = effective === 'dark' ? '切换浅色模式' : '切换深色模式';
+      }
+      themeBtn.addEventListener('click', () => {
+        const current = getEffectiveScheme();
+        const target = current === 'dark' ? 'light' : 'dark';
+        const sys = getSystemScheme();
+        try {
+          if (target === sys) {
+            localStorage.removeItem('color-scheme');
+            metaScheme.content = 'light dark';
+          } else {
+            localStorage.setItem('color-scheme', target);
+            metaScheme.content = target;
+          }
+        } catch (_) {
+          metaScheme.content = target === sys ? 'light dark' : target;
+        }
+        syncThemeLabel();
+      });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeLabel);
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'color-scheme') {
+          metaScheme.content = e.newValue || 'light dark';
+          syncThemeLabel();
+        }
+      });
+      syncThemeLabel();
+
+      // 2. Accessible Tabs Controller
+      const tablist = document.getElementById('analysis-tablist');
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map(t => document.getElementById(t.dataset.panel));
+
+      function selectTab(targetTab, { moveFocus = false } = {}) {
+        tabs.forEach((tab, idx) => {
+          const isSelected = tab === targetTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.toggleAttribute('focusgroupstart', isSelected);
+          tab.tabIndex = isSelected ? 0 : -1;
+          const panel = panels[idx];
+          if (isSelected) {
+            panel.removeAttribute('hidden');
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+        });
+        targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (moveFocus) targetTab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+        tab.addEventListener('click', () => selectTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], { moveFocus: true });
+          }
+        });
+      });
+      panels.forEach((panel, idx) => {
+        panel.addEventListener('beforematch', () => selectTab(tabs[idx]));
+      });
+
+      // 3. Multi-Year Financial SVG Chart
+      const finData = [
+        { year: 'FY22', rev: 394.33, ni: 99.80, gm: 43.3, nm: 25.3, fcf: 111.44, revYoY: '+7.8%', niYoY: '+5.4%' },
+        { year: 'FY23', rev: 383.29, ni: 97.00, gm: 44.1, nm: 25.3, fcf: 99.58,  revYoY: '-2.8%', niYoY: '-2.8%' },
+        { year: 'FY24', rev: 391.04, ni: 93.74, gm: 46.2, nm: 24.0, fcf: 108.81, revYoY: '+2.0%', niYoY: '-3.4%' },
+        { year: 'FY25', rev: 416.16, ni: 112.01, gm: 46.9, nm: 26.9, fcf: 98.77, revYoY: '+6.4%', niYoY: '+19.5%' },
+        { year: 'FY26', rev: 478.83, ni: 132.18, gm: 48.8, nm: 27.6, fcf: 136.06, revYoY: '+15.1%', niYoY: '+18.0%' }
+      ];
+
+      let currentFinMode = 'rev-ni';
+      const finSvg = document.getElementById('fin-svg');
+      const finReadout = document.getElementById('fin-chart-readout');
+      const modeBtns = Array.from(document.querySelectorAll('.fin-mode-btn'));
+
+      function updateFinReadout(d) {
+        finReadout.innerHTML = `
+          <strong>${d.year} 详情：</strong>
+          <span>总营收 <strong>$${d.rev.toFixed(2)}B</strong> (${d.revYoY})</span>
+          <span>净利润 <strong>$${d.ni.toFixed(2)}B</strong> (${d.niYoY})</span>
+          <span>毛利率 <strong>${d.gm.toFixed(1)}%</strong></span>
+          <span>净利率 <strong>${d.nm.toFixed(1)}%</strong></span>
+          <span>自由现金流 <strong>$${d.fcf.toFixed(2)}B</strong></span>
+        `;
+      }
+
+      function renderFinChart(mode) {
+        const W = 720, H = 290;
+        const pad = { top: 30, right: 24, bottom: 44, left: 56 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+        const step = plotW / finData.length;
+        let svgContent = '';
+
+        if (mode === 'rev-ni' || mode === 'fcf') {
+          const maxVal = mode === 'rev-ni' ? 520 : 160;
+          const ticks = mode === 'rev-ni' ? [0, 130, 260, 390, 520] : [0, 40, 80, 120, 160];
+          ticks.forEach(t => {
+            const y = pad.top + plotH - (t / maxVal) * plotH;
+            svgContent += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="${t === 0 ? '' : '3 4'}" />`;
+            svgContent += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" fill="var(--fg-muted)" font-size="12">$${t}B</text>`;
+          });
+          finData.forEach((d, i) => {
+            const cx = pad.left + step * i + step / 2;
+            if (mode === 'rev-ni') {
+              const bw = 34;
+              const hRev = (d.rev / maxVal) * plotH, hNi = (d.ni / maxVal) * plotH;
+              const yRev = pad.top + plotH - hRev, yNi = pad.top + plotH - hNi;
+              svgContent += `
+                <g class="chart-bar" data-idx="${i}" tabindex="0" role="button" aria-label="${d.year} 营收 ${d.rev} 亿美元，净利润 ${d.ni} 亿美元">
+                  <rect x="${cx - bw - 3}" y="${yRev}" width="${bw}" height="${hRev}" rx="5" fill="var(--chart-1)" />
+                  <text x="${cx - bw/2 - 3}" y="${yRev - 7}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">${d.rev.toFixed(0)}</text>
+                  <rect x="${cx + 3}" y="${yNi}" width="${bw}" height="${hNi}" rx="5" fill="var(--chart-2)" />
+                  <text x="${cx + bw/2 + 3}" y="${yNi - 7}" text-anchor="middle" fill="var(--fg-muted)" font-size="12">${d.ni.toFixed(0)}</text>
+                </g>
+              `;
+            } else {
+              const bw = 48, hFcf = (d.fcf / maxVal) * plotH, yFcf = pad.top + plotH - hFcf;
+              svgContent += `
+                <g class="chart-bar" data-idx="${i}" tabindex="0" role="button" aria-label="${d.year} 自由现金流 ${d.fcf} 亿美元">
+                  <rect x="${cx - bw/2}" y="${yFcf}" width="${bw}" height="${hFcf}" rx="6" fill="var(--chart-3)" />
+                  <text x="${cx}" y="${yFcf - 8}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">$${d.fcf.toFixed(1)}B</text>
+                </g>
+              `;
+            }
+            svgContent += `<text x="${cx}" y="${H - 16}" text-anchor="middle" fill="var(--fg-muted)" font-size="12" font-weight="500">${d.year}</text>`;
+          });
+          svgContent += mode === 'rev-ni'
+            ? `<rect x="${pad.left}" y="4" width="10" height="10" rx="2" fill="var(--chart-1)" /><text x="${pad.left + 15}" y="13" fill="var(--fg-muted)" font-size="12">总营收 ($B)</text><rect x="${pad.left + 100}" y="4" width="10" height="10" rx="2" fill="var(--chart-2)" /><text x="${pad.left + 115}" y="13" fill="var(--fg-muted)" font-size="12">净利润 ($B)</text>`
+            : `<rect x="${pad.left}" y="4" width="10" height="10" rx="2" fill="var(--chart-3)" /><text x="${pad.left + 15}" y="13" fill="var(--fg-muted)" font-size="12">年度自由现金流 FCF ($B)</text>`;
+        } else {
+          const minP = 20, maxP = 55;
+          [20, 30, 40, 50].forEach(t => {
+            const y = pad.top + plotH - ((t - minP) / (maxP - minP)) * plotH;
+            svgContent += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 4" />`;
+            svgContent += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" fill="var(--fg-muted)" font-size="12">${t}%</text>`;
+          });
+          const gmPts = finData.map((d, i) => [pad.left + step * i + step / 2, pad.top + plotH - ((d.gm - minP) / (maxP - minP)) * plotH]);
+          const nmPts = finData.map((d, i) => [pad.left + step * i + step / 2, pad.top + plotH - ((d.nm - minP) / (maxP - minP)) * plotH]);
+          svgContent += `<polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${gmPts.map(p => p.join(',')).join(' ')}" />`;
+          svgContent += `<polyline fill="none" stroke="var(--chart-2)" stroke-width="2.5" points="${nmPts.map(p => p.join(',')).join(' ')}" />`;
+          finData.forEach((d, i) => {
+            const [gx, gy] = gmPts[i], [nx, ny] = nmPts[i];
+            svgContent += `
+              <g class="chart-bar" data-idx="${i}" tabindex="0" role="button" aria-label="${d.year} 毛利率 ${d.gm}%，净利率 ${d.nm}%">
+                <circle cx="${gx}" cy="${gy}" r="5" fill="var(--chart-1)" stroke="var(--surface)" stroke-width="2" />
+                <text x="${gx}" y="${gy - 11}" text-anchor="middle" fill="var(--fg)" font-size="12" font-weight="600">${d.gm.toFixed(1)}%</text>
+                <circle cx="${nx}" cy="${ny}" r="5" fill="var(--chart-2)" stroke="var(--surface)" stroke-width="2" />
+                <text x="${nx}" y="${ny + 18}" text-anchor="middle" fill="var(--fg-muted)" font-size="12">${d.nm.toFixed(1)}%</text>
+              </g>
+              <text x="${gx}" y="${H - 16}" text-anchor="middle" fill="var(--fg-muted)" font-size="12" font-weight="500">${d.year}</text>
+            `;
+          });
+          svgContent += `<circle cx="${pad.left + 5}" cy="9" r="4.5" fill="var(--chart-1)" /><text x="${pad.left + 15}" y="13" fill="var(--fg-muted)" font-size="12">综合毛利率 (%)</text><circle cx="${pad.left + 125}" cy="9" r="4.5" fill="var(--chart-2)" /><text x="${pad.left + 135}" y="13" fill="var(--fg-muted)" font-size="12">净利率 (%)</text>`;
+        }
+
+        finSvg.innerHTML = svgContent;
+        finSvg.querySelectorAll('.chart-bar').forEach(el => {
+          const idx = Number(el.dataset.idx);
+          el.addEventListener('mouseenter', () => updateFinReadout(finData[idx]));
+          el.addEventListener('focus', () => updateFinReadout(finData[idx]));
+          el.addEventListener('click', () => updateFinReadout(finData[idx]));
+        });
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFinMode = btn.dataset.mode;
+          modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          renderFinChart(currentFinMode);
+        });
+      });
+      renderFinChart(currentFinMode);
+
+      // 4. Segment Donut & Geography
+      const segments = [
+        { name: 'iPhone', val: 254.09, pct: 53.1, yoy: '+21%', color: 'var(--chart-1)' },
+        { name: 'Services 服务', val: 123.30, pct: 25.8, yoy: '+13%', color: 'var(--chart-2)' },
+        { name: 'Mac', val: 37.92, pct: 7.9, yoy: '+13%', color: 'var(--chart-3)' },
+        { name: '可穿戴与配件', val: 35.57, pct: 7.4, yoy: '持平', color: 'var(--chart-4)' },
+        { name: 'iPad', val: 27.92, pct: 5.8, yoy: '持平', color: 'var(--chart-5)' }
+      ];
+      const donutSvg = document.getElementById('segment-donut');
+      const donutCenter = document.getElementById('donut-center');
+      const segLegend = document.getElementById('segment-legend');
+      const r = 74, cx = 100, cy = 100, circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      donutSvg.innerHTML = segments.map((s, idx) => {
+        const dash = (s.pct / 100) * circ;
+        const circle = `<circle class="chart-bar" data-idx="${idx}" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${dash - 1.5} ${circ - dash + 1.5}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+        offset += dash;
+        return circle;
+      }).join('');
+
+      segLegend.innerHTML = segments.map((s, idx) => `
+        <button type="button" data-idx="${idx}" class="seg-row">
+          <span style="display: flex; align-items: center; gap: 8px;">
+            <span style="width: 10px; height: 10px; border-radius: 3px; background: ${s.color}; flex-shrink: 0;"></span>
+            <span>${s.name}</span>
+          </span>
+          <span class="tabular"><strong>$${s.val.toFixed(1)}B</strong> <span class="muted">(${s.pct}%)</span></span>
+        </button>
+      `).join('');
+
+      function highlightSegment(idx) {
+        const s = segments[idx];
+        donutCenter.innerHTML = `
+          <span class="kpi-sub">${s.name}</span>
+          <strong class="tabular" style="font-size: 18px;">$${s.val.toFixed(1)}B</strong>
+          <span class="kpi-sub tabular">${s.pct}% · ${s.yoy}</span>
+        `;
+      }
+      donutSvg.querySelectorAll('.chart-bar').forEach(el => {
+        el.addEventListener('mouseenter', () => highlightSegment(Number(el.dataset.idx)));
+        el.addEventListener('click', () => highlightSegment(Number(el.dataset.idx)));
+      });
+      segLegend.querySelectorAll('.seg-row').forEach(el => {
+        el.addEventListener('mouseenter', () => highlightSegment(Number(el.dataset.idx)));
+        el.addEventListener('click', () => highlightSegment(Number(el.dataset.idx)));
+      });
+
+      const geos = [
+        { name: '美洲区 (Americas)', val: 198.08, pct: 41.4, note: '+11.1% YoY', color: 'var(--chart-1)' },
+        { name: '欧洲区 (含印度/中东/非洲)', val: 127.60, pct: 26.6, note: '+14.9% YoY', color: 'var(--chart-2)' },
+        { name: '大中华区 (Greater China)', val: 82.38, pct: 17.2, note: '+28.0% 强势反弹', color: 'var(--chart-3)' },
+        { name: '亚太其他 (Rest of APAC)', val: 39.86, pct: 8.3, note: '稳健扩张', color: 'var(--chart-4)' },
+        { name: '日本 (Japan)', val: 30.91, pct: 6.5, note: '稳健表现', color: 'var(--chart-5)' }
+      ];
+      document.getElementById('geo-bars').innerHTML = geos.map(g => `
+        <div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 5px; gap: 8px;">
+            <span style="font-weight: 500;">${g.name}</span>
+            <span class="tabular"><strong>$${g.val.toFixed(2)}B</strong> <span class="muted">${g.pct}%</span> <span class="text-success">${g.note}</span></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: ${(g.pct / 45) * 100}%; background: ${g.color};"></div></div>
+        </div>
+      `).join('');
+
+      // 5. DCF Valuation Calculator
+      const CURRENT_PRICE = 343.40, BASE_FCF = 136.06, BASE_SHARES = 14.39, NET_CASH = -23.39;
+      const slGrowth = document.getElementById('sl-growth');
+      const slWacc = document.getElementById('sl-wacc');
+      const slTerm = document.getElementById('sl-term');
+      const slBuyback = document.getElementById('sl-buyback');
+      const presets = {
+        bear: { growth: 5.5, wacc: 9.25, term: 2.75, buyback: 1.8 },
+        base: { growth: 9.0, wacc: 8.5,  term: 3.5,  buyback: 2.2 },
+        bull: { growth: 12.5, wacc: 8.0, term: 4.0,  buyback: 2.8 }
+      };
+
+      function calcDCF(gPct, waccPct, termPct, buybackPct) {
+        const g = gPct / 100, wacc = waccPct / 100;
+        const term = Math.min(termPct / 100, wacc - 0.01);
+        const bb = buybackPct / 100;
+        let pvFcfSum = 0, fcf = BASE_FCF;
+        const yearly = [];
+        for (let y = 1; y <= 5; y++) {
+          fcf *= (1 + g);
+          pvFcfSum += fcf / Math.pow(1 + wacc, y);
+          yearly.push({ year: `FY${26 + y}`, fcf });
+        }
+        const pvTerminal = ((fcf * (1 + term)) / (wacc - term)) / Math.pow(1 + wacc, 5);
+        const equityVal = pvFcfSum + pvTerminal + NET_CASH;
+        const effShares = BASE_SHARES * Math.pow(1 - bb * 0.5, 5);
+        return { fairPrice: equityVal / effShares, equityVal, pvFcfSum, pvTerminal, yearly };
+      }
+
+      function updateDCFUI() {
+        const g = parseFloat(slGrowth.value), wacc = parseFloat(slWacc.value);
+        const term = parseFloat(slTerm.value), bb = parseFloat(slBuyback.value);
+        document.getElementById('val-growth').textContent = `${g.toFixed(1)}%`;
+        document.getElementById('val-wacc').textContent = `${wacc.toFixed(2)}%`;
+        document.getElementById('val-term').textContent = `${term.toFixed(2)}%`;
+        document.getElementById('val-buyback').textContent = `${bb.toFixed(1)}%`;
+
+        const res = calcDCF(g, wacc, term, bb);
+        const diffPct = ((res.fairPrice - CURRENT_PRICE) / CURRENT_PRICE) * 100;
+        document.getElementById('dcf-fair-price').textContent = `$${res.fairPrice.toFixed(2)}`;
+        const upEl = document.getElementById('dcf-upside');
+        upEl.textContent = `${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%`;
+        upEl.style.color = diffPct >= 0 ? 'var(--success)' : 'var(--error)';
+
+        const vEl = document.getElementById('dcf-verdict');
+        vEl.textContent = diffPct >= 10 ? '具备显著安全边际' : (diffPct >= -5 ? '处于合理估值中枢附近' : '当前股价存在估值溢价');
+        vEl.style.color = diffPct >= 10 ? 'var(--success)' : (diffPct >= -5 ? 'var(--fg)' : 'var(--warning)');
+
+        document.getElementById('dcf-eq-val').textContent = `$${(res.equityVal / 1000).toFixed(2)}T`;
+        document.getElementById('dcf-implied-pfcf').textContent = `隐含 P/FCF：${(res.equityVal / BASE_FCF).toFixed(1)}x`;
+        const pvPct = Math.round((res.pvFcfSum / (res.pvFcfSum + res.pvTerminal)) * 100);
+        document.getElementById('dcf-pv-split').textContent = `预测期现值占比：${pvPct}% · 终值占比：${100 - pvPct}%`;
+
+        const maxFcf = Math.max(...res.yearly.map(d => d.fcf));
+        document.getElementById('dcf-bars').innerHTML = res.yearly.map(d => `
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%;">
+            <span class="tabular" style="font-size: 12px; font-weight: 500;">$${d.fcf.toFixed(0)}B</span>
+            <div style="width: 100%; max-width: 44px; border-radius: 5px 5px 0 0; height: ${Math.max(16, (d.fcf / maxFcf) * 70)}%; background: var(--chart-1);"></div>
+            <span class="kpi-sub">${d.year}</span>
+          </div>
+        `).join('');
+
+        const waccSteps = [7.5, 8.0, 8.5, 9.0, 9.5], termSteps = [2.5, 3.0, 3.5, 4.0, 4.5];
+        document.getElementById('sens-head').innerHTML = `<th scope="col">WACC \\ 永续增速 g</th>` + termSteps.map(t => `<th scope="col">${t.toFixed(1)}%</th>`).join('');
+        document.getElementById('sens-body').innerHTML = waccSteps.map(w => `
+          <tr>
+            <th scope="row">${w.toFixed(1)}%</th>
+            ${termSteps.map(t => {
+              if (w <= t + 0.5) return `<td class="muted">—</td>`;
+              const val = calcDCF(g, w, t, bb).fairPrice;
+              const isCur = Math.abs(w - wacc) < 0.15 && Math.abs(t - term) < 0.15;
+              return `<td style="color: ${val >= CURRENT_PRICE ? 'var(--success)' : 'var(--fg)'}; font-weight: ${isCur ? '700' : '400'}; ${isCur ? 'outline: 2px solid var(--accent); outline-offset: -2px;' : ''}">$${val.toFixed(1)}</td>`;
+            }).join('')}
+          </tr>
+        `).join('');
+      }
+      [slGrowth, slWacc, slTerm, slBuyback].forEach(el => el.addEventListener('input', updateDCFUI));
+      document.querySelectorAll('.dcf-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.preset];
+          slGrowth.value = p.growth; slWacc.value = p.wacc; slTerm.value = p.term; slBuyback.value = p.buyback;
+          document.querySelectorAll('.dcf-preset').forEach(b => b.classList.toggle('active', b === btn));
+          updateDCFUI();
+        });
+      });
+      updateDCFUI();
+
+      // 6. Peers Comparison
+      const peers = [
+        { ticker: 'AAPL', name: 'Apple 苹果', price: 343.40, mcap: 4.94, pe: 38.5, capex: '极低 (~$9B)', note: '端侧生态+轻资产现金流，估值溢价最高' },
+        { ticker: 'GOOGL', name: 'Alphabet 谷歌', price: 287.43, mcap: 3.44, pe: 14.9, capex: '高 (AI云基建)', note: '搜索与云双轮驱动，六巨头估值最低' },
+        { ticker: 'MSFT', name: 'Microsoft 微软', price: 462.07, mcap: 3.43, pe: 24.1, capex: '极高 (Azure AI)', note: '企业级软件与云龙头，估值低于历史均值' },
+        { ticker: 'NVDA', name: 'NVIDIA 英伟达', price: 140.86, mcap: 3.36, pe: 15.1, capex: '轻资产设计', note: 'AI 算力芯片霸主，盈利高增消化估值' },
+        { ticker: 'AMZN', name: 'Amazon 亚马逊', price: 274.02, mcap: 2.94, pe: 22.2, capex: '极高 (AWS+物流)', note: '全球第一公有云 (26%) + 电商规模效应' },
+        { ticker: 'META', name: 'Meta Platforms', price: 728.25, mcap: 1.80, pe: 24.6, capex: '极高 (AI基建)', note: '社交广告印钞机，重金押注开源大模型' }
+      ];
+      document.getElementById('peer-pe-bars').innerHTML = [...peers].sort((a, b) => b.pe - a.pe).map(p => {
+        const isAapl = p.ticker === 'AAPL';
+        return `
+          <div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+              <span style="font-weight: ${isAapl ? '600' : '400'}; color: ${isAapl ? 'var(--fg)' : 'var(--fg-muted)'};">${p.name} (${p.ticker})</span>
+              <strong class="tabular">${p.pe.toFixed(1)}x</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: ${(p.pe / 42) * 100}%; background: ${isAapl ? 'var(--accent)' : 'var(--chart-2)'}; opacity: ${isAapl ? '1' : '0.65'};"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      let sortKey = 'mcap', sortAsc = false;
+      function renderPeerTable() {
+        const sorted = [...peers].sort((a, b) => sortAsc ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey]);
+        document.getElementById('peer-tbody').innerHTML = sorted.map(p => `
+          <tr>
+            <th scope="row">${p.name} <span class="mono muted" style="font-size: 11px; margin-left: 4px;">${p.ticker}</span></th>
+            <td data-label="股价 (USD)">$${p.price.toFixed(2)}</td>
+            <td data-label="总市值 (T)">$${p.mcap.toFixed(2)}T</td>
+            <td data-label="P/E (TTM)" class="${p.ticker === 'AAPL' ? 'text-warning' : ''}" style="font-weight: ${p.ticker === 'AAPL' ? '650' : '400'};">${p.pe.toFixed(1)}x</td>
+            <td data-label="资本开支强度">${p.capex}</td>
+            <td data-label="核心定位与当前特征" style="white-space: normal; text-align: left;">${p.note}</td>
+          </tr>
+        `).join('');
+      }
+      document.querySelectorAll('#peer-table .sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.sort;
+          if (sortKey === key) sortAsc = !sortAsc; else { sortKey = key; sortAsc = false; }
+          document.querySelectorAll('#peer-table .sort-ind').forEach(s => s.textContent = '');
+          btn.querySelector('.sort-ind').textContent = sortAsc ? '▲' : '▼';
+          renderPeerTable();
+        });
+      });
+      renderPeerTable();
+
+      // 7. 2027 Watchlist
+      const watchlist = [
+        { type: 'risk', tag: '风险预警', title: '存储芯片 (DRAM/NAND) 成本飙升', timing: '2027 全年', desc: '10-K 重点预警项：AI 服务器挤占存储产能，需紧盯硬件毛利率能否守住 36%+ 阵地。' },
+        { type: 'catalyst', tag: '催化因素', title: 'FY2027 Q1 假日季财报验证', timing: '2027 年 1 月底', desc: 'iPhone Duo 产能爬坡与 MacBook Neo 旺季销量将决定 $14.5B 库存能否顺利转化为现金。' },
+        { type: 'catalyst', tag: '催化因素', title: 'Apple Intelligence 增值订阅变现', timing: '2027 H1–H2', desc: '若推出高阶 AI 订阅服务，有望将 Services 增速重新拉升至 15%+ 并打开估值天花板。' },
+        { type: 'risk', tag: '风险预警', title: '估值均值回归与美债利率波动', timing: '持续跟踪', desc: '当前 38.5x 市盈率处于历史高位，若无风险利率上行或大盘风格切换，高估值弹性承压。' },
+        { type: 'catalyst', tag: '催化因素', title: 'John Ternus 新节奏产品线落地', timing: '2027 春季 / 秋季', desc: '更密集的硬件发布日历（如新形态 iPhone、轻量化空间计算设备）有望缩短平均换机周期。' },
+        { type: 'risk', tag: '风险预警', title: '全球关税与 App Store 反垄断政策', timing: '2027 政策窗口', desc: '欧盟 DMA、美国司法部诉讼及潜在跨国贸易关税变动，直接影响服务抽成与供应链成本。' }
+      ];
+      const watchGrid = document.getElementById('watchlist-grid');
+      const filterBtns = Array.from(document.querySelectorAll('.watch-filter'));
+      function renderWatchlist(filter) {
+        const items = filter === 'all' ? watchlist : watchlist.filter(w => w.type === filter);
+        watchGrid.innerHTML = items.map(w => `
+          <div class="sub-box" style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <strong class="${w.type === 'catalyst' ? 'text-success' : 'text-error'}">${w.tag}</strong>
+              <span class="muted mono">${w.timing}</span>
+            </div>
+            <h3>${w.title}</h3>
+            <p class="kpi-sub" style="margin: 0; line-height: 1.55;">${w.desc}</p>
+          </div>
+        `).join('');
+      }
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          renderWatchlist(btn.dataset.filter);
+        });
+      });
+      renderWatchlist('all');
+    })();
+  </script>
+</body>
+</html>
